@@ -1,0 +1,10 @@
+id,metric_name,metric_value,last_updated
+1,Inventory Turnover,5.28,2026-07-22 17:31:45.680855
+2,Days Of Inventory,69.1,2026-07-22 17:31:45.681009
+3,Sell Through Rate,41.9,2026-07-22 17:31:45.681132
+4,Gross Margin,29.14,2026-07-22 17:31:45.681247
+5,Markdown ROI,177.3,2026-07-22 17:31:45.681351
+6,Revenue Recovery,873370.96,2026-07-22 17:31:45.681459
+7,Stockout Percentage,1.0,2026-07-22 17:31:45.681567
+8,Forecast Accuracy,84.41,2026-07-22 17:31:45.681676
+9,Inventory Utilization,22.95,2026-07-22 17:31:45.681783

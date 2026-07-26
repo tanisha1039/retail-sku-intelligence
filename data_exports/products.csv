@@ -1,0 +1,101 @@
+sku_id,sku_name,category,brand,cost_price,selling_price
+SKU-0001,Anker Laptop (SKU-0001),Electronics,Anker,207.46,310.28
+SKU-0002,Nestle Oats (SKU-0002),Grocery,Nestle,9.81,17.35
+SKU-0003,Samsung Monitor (SKU-0003),Electronics,Samsung,16.23,27.65
+SKU-0004,Sony Laptop (SKU-0004),Electronics,Sony,743.61,943.21
+SKU-0005,H&M Jeans (SKU-0005),Fashion,H&M,14.06,21.85
+SKU-0006,Patagonia Backpack (SKU-0006),Fashion,Patagonia,76.84,130.72
+SKU-0007,Dyson Air Purifier (SKU-0007),Home,Dyson,194.05,326.18
+SKU-0008,Nestle Green Tea (SKU-0008),Grocery,Nestle,8.09,11.96
+SKU-0009,Heinz Cereal (SKU-0009),Grocery,Heinz,11.64,18.32
+SKU-0010,Sony Headphones (SKU-0010),Electronics,Sony,518.25,809.96
+SKU-0011,Dell Smartwatch (SKU-0011),Electronics,Dell,171.13,241.62
+SKU-0012,L'Oreal Shampoo (SKU-0012),Beauty,L'Oreal,58.98,83.56
+SKU-0013,Heinz Pasta Sauce (SKU-0013),Grocery,Heinz,7.6,11.61
+SKU-0014,Patagonia Jeans (SKU-0014),Fashion,Patagonia,57.56,109.39
+SKU-0015,Estee Lauder Shampoo (SKU-0015),Beauty,Estee Lauder,33.91,54.79
+SKU-0016,Dole Pasta Sauce (SKU-0016),Grocery,Dole,9.36,16.49
+SKU-0017,Kellogg's Cereal (SKU-0017),Grocery,Kellogg's,3.84,6.33
+SKU-0018,Sony Speaker (SKU-0018),Electronics,Sony,26.32,36.13
+SKU-0019,Dyson Coffee Maker (SKU-0019),Home,Dyson,218.15,277.87
+SKU-0020,Levi's Hat (SKU-0020),Fashion,Levi's,46.24,57.95
+SKU-0021,Kraft Peanut Butter (SKU-0021),Grocery,Kraft,4.48,7.21
+SKU-0022,Philips Bed Sheets (SKU-0022),Home,Philips,12.39,23.0
+SKU-0023,Clinique Lip Balm (SKU-0023),Beauty,Clinique,35.27,55.36
+SKU-0024,Estee Lauder Conditioner (SKU-0024),Beauty,Estee Lauder,54.61,79.84
+SKU-0025,Patagonia Jeans (SKU-0025),Fashion,Patagonia,87.74,149.58
+SKU-0026,Levi's Hoodie (SKU-0026),Fashion,Levi's,94.12,168.52
+SKU-0027,Dole Coffee Beans (SKU-0027),Grocery,Dole,2.58,3.92
+SKU-0028,Estee Lauder Sunscreen (SKU-0028),Beauty,Estee Lauder,21.47,27.3
+SKU-0029,The Ordinary Cleanser (SKU-0029),Beauty,The Ordinary,35.33,44.28
+SKU-0030,Kraft Pasta Sauce (SKU-0030),Grocery,Kraft,2.57,4.86
+SKU-0031,Estee Lauder Moisturizer (SKU-0031),Beauty,Estee Lauder,30.61,41.43
+SKU-0032,Heinz Olive Oil (SKU-0032),Grocery,Heinz,17.9,23.54
+SKU-0033,Kellogg's Coffee Beans (SKU-0033),Grocery,Kellogg's,17.98,23.68
+SKU-0034,Anker Keyboard (SKU-0034),Electronics,Anker,757.51,1192.14
+SKU-0035,Keurig Storage Bin (SKU-0035),Home,Keurig,14.49,25.75
+SKU-0036,Samsung Smartwatch (SKU-0036),Electronics,Samsung,796.83,1013.91
+SKU-0037,The Ordinary Shampoo (SKU-0037),Beauty,The Ordinary,48.38,62.18
+SKU-0038,Zara Sneakers (SKU-0038),Fashion,Zara,146.58,248.82
+SKU-0039,Dell Monitor (SKU-0039),Electronics,Dell,24.13,31.24
+SKU-0040,Nike Socks (SKU-0040),Fashion,Nike,81.46,158.78
+SKU-0041,Anker Phone Case (SKU-0041),Electronics,Anker,749.22,1117.54
+SKU-0042,Apple Laptop (SKU-0042),Electronics,Apple,802.88,1056.46
+SKU-0043,Clinique Moisturizer (SKU-0043),Beauty,Clinique,62.94,87.16
+SKU-0044,Maybelline Face Serum (SKU-0044),Beauty,Maybelline,29.84,38.22
+SKU-0045,Dell Speaker (SKU-0045),Electronics,Dell,30.77,43.18
+SKU-0046,HP Laptop (SKU-0046),Electronics,HP,327.13,496.54
+SKU-0047,Samsung Monitor (SKU-0047),Electronics,Samsung,562.96,784.04
+SKU-0048,Cuisinart Towel Set (SKU-0048),Home,Cuisinart,26.36,33.07
+SKU-0049,Cuisinart Coffee Maker (SKU-0049),Home,Cuisinart,103.56,206.94
+SKU-0050,Estee Lauder Face Serum (SKU-0050),Beauty,Estee Lauder,25.92,37.71
+SKU-0051,Quaker Coffee Beans (SKU-0051),Grocery,Quaker,16.64,22.01
+SKU-0052,CeraVe Conditioner (SKU-0052),Beauty,CeraVe,33.06,64.08
+SKU-0053,Dell Phone Case (SKU-0053),Electronics,Dell,646.19,913.21
+SKU-0054,Kellogg's Green Tea (SKU-0054),Grocery,Kellogg's,3.17,4.75
+SKU-0055,Samsung Phone Case (SKU-0055),Electronics,Samsung,298.95,486.96
+SKU-0056,Levi's Jacket (SKU-0056),Fashion,Levi's,103.7,194.76
+SKU-0057,Nike Hat (SKU-0057),Fashion,Nike,43.69,62.55
+SKU-0058,Clinique Lip Balm (SKU-0058),Beauty,Clinique,34.24,52.4
+SKU-0059,The Ordinary Shampoo (SKU-0059),Beauty,The Ordinary,66.98,87.22
+SKU-0060,L'Oreal Conditioner (SKU-0060),Beauty,L'Oreal,11.29,17.42
+SKU-0061,Keurig Desk Lamp (SKU-0061),Home,Keurig,144.35,196.26
+SKU-0062,The Ordinary Sunscreen (SKU-0062),Beauty,The Ordinary,25.71,45.86
+SKU-0063,Patagonia Sneakers (SKU-0063),Fashion,Patagonia,89.15,115.52
+SKU-0064,Kraft Pasta Sauce (SKU-0064),Grocery,Kraft,1.92,3.64
+SKU-0065,Anker Keyboard (SKU-0065),Electronics,Anker,507.67,736.21
+SKU-0066,Apple Phone Case (SKU-0066),Electronics,Apple,183.79,298.25
+SKU-0067,Patagonia Backpack (SKU-0067),Fashion,Patagonia,106.11,169.67
+SKU-0068,Sony Mouse (SKU-0068),Electronics,Sony,15.64,29.93
+SKU-0069,Zara Sneakers (SKU-0069),Fashion,Zara,27.79,41.13
+SKU-0070,Kraft Olive Oil (SKU-0070),Grocery,Kraft,3.4,5.02
+SKU-0071,Keurig Air Purifier (SKU-0071),Home,Keurig,55.24,81.24
+SKU-0072,Zara Jeans (SKU-0072),Fashion,Zara,74.44,94.2
+SKU-0073,Cuisinart Desk Lamp (SKU-0073),Home,Cuisinart,271.23,384.66
+SKU-0074,Patagonia Jacket (SKU-0074),Fashion,Patagonia,57.68,78.66
+SKU-0075,IKEA Air Purifier (SKU-0075),Home,IKEA,30.56,49.24
+SKU-0076,Nike Sweater (SKU-0076),Fashion,Nike,117.9,186.5
+SKU-0077,Zara Sneakers (SKU-0077),Fashion,Zara,109.82,139.08
+SKU-0078,Levi's Jacket (SKU-0078),Fashion,Levi's,56.91,107.72
+SKU-0079,IKEA Blender (SKU-0079),Home,IKEA,310.82,406.39
+SKU-0080,Kellogg's Olive Oil (SKU-0080),Grocery,Kellogg's,12.88,17.25
+SKU-0081,Patagonia Hoodie (SKU-0081),Fashion,Patagonia,34.48,45.21
+SKU-0082,Cuisinart Bed Sheets (SKU-0082),Home,Cuisinart,229.45,376.31
+SKU-0083,Dyson Towel Set (SKU-0083),Home,Dyson,141.75,201.02
+SKU-0084,Patagonia Hoodie (SKU-0084),Fashion,Patagonia,169.52,217.46
+SKU-0085,Philips Blender (SKU-0085),Home,Philips,54.56,84.89
+SKU-0086,Nike Jeans (SKU-0086),Fashion,Nike,79.24,113.79
+SKU-0087,Dole Oats (SKU-0087),Grocery,Dole,12.19,18.83
+SKU-0088,Dole Green Tea (SKU-0088),Grocery,Dole,9.44,14.48
+SKU-0089,Dole Green Tea (SKU-0089),Grocery,Dole,13.22,24.95
+SKU-0090,IKEA Towel Set (SKU-0090),Home,IKEA,280.74,363.57
+SKU-0091,Levi's Socks (SKU-0091),Fashion,Levi's,138.39,193.55
+SKU-0092,L'Oreal Conditioner (SKU-0092),Beauty,L'Oreal,48.93,85.78
+SKU-0093,Clinique Moisturizer (SKU-0093),Beauty,Clinique,30.88,46.07
+SKU-0094,Quaker Peanut Butter (SKU-0094),Grocery,Quaker,8.31,14.7
+SKU-0095,Maybelline Sunscreen (SKU-0095),Beauty,Maybelline,42.43,54.58
+SKU-0096,Clinique Face Serum (SKU-0096),Beauty,Clinique,20.19,35.33
+SKU-0097,Cuisinart Vacuum Cleaner (SKU-0097),Home,Cuisinart,29.99,43.79
+SKU-0098,Nestle Cereal (SKU-0098),Grocery,Nestle,15.89,21.1
+SKU-0099,IKEA Storage Bin (SKU-0099),Home,IKEA,71.89,107.42
+SKU-0100,Apple Speaker (SKU-0100),Electronics,Apple,564.35,855.29

@@ -40,7 +40,9 @@ class CopilotService:
         if not clean_query.startswith("SELECT"):
             raise ValueError("Only SELECT queries are allowed for security reasons.")
             
-        if any(keyword in clean_query for keyword in ["INSERT", "UPDATE", "DELETE", "DROP", "ALTER", "CREATE", "TRUNCATE"]):
+        # Use regex word boundaries to prevent false positives on substrings like 'LAST_UPDATED'
+        forbidden_pattern = r"\b(INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|TRUNCATE)\b"
+        if re.search(forbidden_pattern, clean_query):
             raise ValueError("Modifying or schema-changing queries are strictly prohibited.")
 
         result = db.execute(text(query))

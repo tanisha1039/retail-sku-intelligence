@@ -184,7 +184,12 @@ class CopilotService:
 
         # --- ONLINE LLM TRANSLATOR ---
         try:
-            client = OpenAI(api_key=api_key)
+            # Use Gemini API via OpenAI Compatibility endpoint
+            gemini_key = os.getenv("GEMINI_API_KEY") or api_key
+            client = OpenAI(
+                api_key=gemini_key,
+                base_url="https://generativelanguage.googleapis.com/v1beta/"
+            )
             
             # Step 1: NL to SQL
             translation_prompt = (
@@ -194,7 +199,7 @@ class CopilotService:
             )
             
             response = client.chat.completions.create(
-                model="gpt-4o-mini",
+                model="gemini-1.5-flash",
                 messages=[{"role": "user", "content": translation_prompt}],
                 temperature=0.0
             )
@@ -215,7 +220,7 @@ class CopilotService:
             )
             
             exp_response = client.chat.completions.create(
-                model="gpt-4o-mini",
+                model="gemini-1.5-flash",
                 messages=[{"role": "user", "content": explanation_prompt}],
                 temperature=0.5
             )

@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Float, Date, DateTime, ForeignKey
+from sqlalchemy import Column, Integer, String, Float, Date, DateTime, ForeignKey, Boolean
 from sqlalchemy.orm import relationship
 from datetime import datetime
 from backend.app.database.connection import Base
@@ -23,6 +23,7 @@ class Product(Base):
     reorder_recommendations = relationship("ReorderRecommendation", back_populates="product", cascade="all, delete-orphan")
     dead_stock = relationship("DeadStock", back_populates="product", cascade="all, delete-orphan")
     risk_predictions = relationship("RiskPrediction", back_populates="product", cascade="all, delete-orphan")
+    decisions = relationship("SKUDecision", back_populates="product", cascade="all, delete-orphan")
 
 
 class Inventory(Base):
@@ -69,6 +70,10 @@ class Forecast(Base):
     sku_id = Column(String, ForeignKey("products.sku_id"), nullable=False)
     forecast_date = Column(Date, nullable=False, index=True)
     predicted_demand = Column(Float, nullable=False)
+    event_adjusted_predicted_demand = Column(Float, nullable=True)
+    model_name = Column(String, nullable=True)
+    model_version = Column(String, nullable=True)
+    generated_at = Column(DateTime, nullable=True)
 
     product = relationship("Product", back_populates="forecasts")
 
@@ -139,3 +144,39 @@ class KPIMetric(Base):
     metric_name = Column(String, unique=True, nullable=False, index=True)
     metric_value = Column(Float, nullable=False)
     last_updated = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+
+class EventCalendar(Base):
+    __tablename__ = "event_calendar"
+
+    event_id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    event_name = Column(String, nullable=False)
+    event_type = Column(String, nullable=False)  # HOLIDAY, PROMOTION, SEASONAL
+    category = Column(String, nullable=True, index=True)  # Null indicates global event
+    start_date = Column(Date, nullable=False, index=True)
+    end_date = Column(Date, nullable=False, index=True)
+    expected_demand_multiplier = Column(Float, nullable=False, default=1.0)
+    promotion_restriction = Column(Boolean, default=False)
+    priority = Column(Integer, default=1)
+
+
+class SKUDecision(Base):
+    __tablename__ = "sku_decisions"
+
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    sku_id = Column(String, ForeignKey("products.sku_id"), nullable=False, index=True)
+    overall_status = Column(String, nullable=False)  # OVERSTOCK, UNDERSTOCK, HEALTHY, DEAD STOCK, STOCKOUT RISK
+    priority = Column(String, nullable=False)  # CRITICAL, HIGH, MEDIUM, LOW
+    recommended_action = Column(String, nullable=False)  # HOLD_FOR_EVENT, APPLY_MARKDOWN, URGENT_REORDER, etc.
+    recommended_quantity = Column(Integer, nullable=True)
+    recommended_discount = Column(Float, nullable=True)
+    reasoning = Column(String, nullable=False)
+    confidence_score = Column(Float, nullable=False)
+    expected_profit = Column(Float, nullable=True)
+    expected_revenue = Column(Float, nullable=True)
+    expected_inventory_after_action = Column(Integer, nullable=True)
+    requires_manager_review = Column(Boolean, default=False)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    product = relationship("Product", back_populates="decisions")

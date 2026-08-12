@@ -18,13 +18,15 @@ We have a PostgreSQL database with the following tables:
 2. inventory (inventory_id Integer PK, sku_id String FK, current_stock Integer, warehouse_stock Integer, last_updated DateTime)
 3. sales (sale_id Integer PK, sku_id String FK, sale_date Date, units_sold Integer, revenue Float, selling_price Float)
 4. promotions (promotion_id Integer PK, sku_id String FK, discount_percentage Float, start_date Date, end_date Date)
-5. forecasts (forecast_id Integer PK, sku_id String FK, forecast_date Date, predicted_demand Float)
+5. forecasts (forecast_id Integer PK, sku_id String FK, forecast_date Date, predicted_demand Float, event_adjusted_predicted_demand Float)
 6. sku_health (health_id Integer PK, sku_id String FK, status String, inventory_ratio Float, excess_units Integer, shortage_units Integer)
 7. markdown_recommendations (id Integer PK, sku_id String FK, recommended_discount Float, expected_units_sold Integer, expected_revenue Float, expected_profit Float)
 8. reorder_recommendations (id Integer PK, sku_id String FK, recommended_quantity Integer, expected_stockout_date Date)
 9. dead_stock (id Integer PK, sku_id String FK, days_since_last_sale Integer, inventory_value Float)
 10. risk_predictions (id Integer PK, sku_id String FK, risk_level String, stockout_probability Float)
 11. kpi_metrics (id Integer PK, metric_name String, metric_value Float, last_updated DateTime)
+12. event_calendar (event_id Integer PK, event_name String, event_type String, category String, start_date Date, end_date Date, expected_demand_multiplier Float, priority Integer)
+13. sku_decisions (decision_id Integer PK, sku_id String FK, overall_status String, priority String, recommended_action String, recommended_quantity Integer, recommended_discount Float, reasoning String, confidence_score Float, expected_profit Float, expected_revenue Float, expected_inventory_after_action Integer, requires_manager_review Boolean, last_updated DateTime)
 
 Important: Write standard SQL queries. Use read-only SELECT statements only. Keep queries simple and join tables via sku_id when necessary.
 """

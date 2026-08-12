@@ -8,8 +8,9 @@ from backend.app.database.connection import get_db, Base, engine
 from backend.app.models.models import (
     Product, Inventory, Sale, Promotion, Forecast,
     SKUHealth, MarkdownRecommendation, ReorderRecommendation,
-    DeadStock, RiskPrediction, KPIMetric
+    DeadStock, RiskPrediction, KPIMetric, EventCalendar, SKUDecision
 )
+from backend.app.ml.pipeline_manager import PipelineManager
 from backend.app.schemas.schemas import (
     DashboardSummaryResponse, KPIMetricResponse, SKUDetailResponse,
     CopilotRequest, CopilotResponse
@@ -271,20 +272,7 @@ def execute_pipeline():
     """
     Helper function to run all pipelines in strict dependency order.
     """
-    # 1. Forecasts
-    ForecastService.run_all_forecasts()
-    # 2. Inventory Health
-    InventoryHealthService.run_inventory_health_pipeline()
-    # 3. Dead Stock (overrides health status to DEAD STOCK if appropriate)
-    DeadStockService.run_dead_stock_pipeline()
-    # 4. Stockout Risks (trains model & predicts, overrides health status to STOCKOUT RISK if high risk)
-    StockoutService.run_stockout_pipeline()
-    # 5. Markdowns optimization (simulates discount lifts on overstocked items)
-    MarkdownService.optimize_markdowns()
-    # 6. Reorders calculation (calculates reorder quantities for understock/stockout-risk items)
-    ReorderService.run_reorder_pipeline()
-    # 7. KPIs calculation
-    KPIService.run_kpi_pipeline()
+    PipelineManager.run_full_pipeline()
 
 @app.post("/ml/trigger")
 def trigger_ml_pipelines(background_tasks: BackgroundTasks):
@@ -293,3 +281,102 @@ def trigger_ml_pipelines(background_tasks: BackgroundTasks):
     """
     background_tasks.add_task(execute_pipeline)
     return {"status": "success", "message": "ML intelligence pipeline execution initiated in the background."}
+
+@app.get("/dashboard/decisions")
+def get_dashboard_decisions(db: Session = Depends(get_db)):
+    """
+    Returns all centralized decisions from the sku_decisions table.
+    """
+    decisions = db.query(SKUDecision).all()
+    results = []
+    for d in decisions:
+        product = db.query(Product).filter(Product.sku_id == d.sku_id).first()
+        if not product:
+            continue
+        results.append({
+            "sku_id": d.sku_id,
+            "sku_name": product.sku_name,
+            "category": product.category,
+            "overall_status": d.overall_status,
+            "priority": d.priority,
+            "recommended_action": d.recommended_action,
+            "recommended_quantity": d.recommended_quantity,
+            "recommended_discount": d.recommended_discount,
+            "reasoning": d.reasoning,
+            "confidence_score": d.confidence_score,
+            "expected_profit": d.expected_profit,
+            "expected_revenue": d.expected_revenue,
+            "expected_inventory_after_action": d.expected_inventory_after_action,
+            "requires_manager_review": d.requires_manager_review
+        })
+    return results
+
+@app.get("/sku/{sku_id}/decision-trace")
+def get_sku_decision_trace(sku_id: str, db: Session = Depends(get_db)):
+    """
+    Returns full inputs trace details that led to a specific decision for debugging and audit trail.
+    """
+    product = db.query(Product).filter(Product.sku_id == sku_id).first()
+    if not product:
+        raise HTTPException(status_code=404, detail="SKU not found")
+        
+    decision = db.query(SKUDecision).filter(SKUDecision.sku_id == sku_id).first()
+    if not decision:
+        # Evaluate on the fly
+        from backend.app.ml.decision_engine import DecisionEngine
+        decision = DecisionEngine.evaluate_sku_decision(db, product)
+        db.commit()
+        
+    # Gather inputs
+    health = db.query(SKUHealth).filter(SKUHealth.sku_id == sku_id).first()
+    risk = db.query(RiskPrediction).filter(RiskPrediction.sku_id == sku_id).first()
+    dead = db.query(DeadStock).filter(DeadStock.sku_id == sku_id).first()
+    markdown = db.query(MarkdownRecommendation).filter(MarkdownRecommendation.sku_id == sku_id).first()
+    reorder = db.query(ReorderRecommendation).filter(ReorderRecommendation.sku_id == sku_id).first()
+    
+    forecast_sums = ForecastService.get_forecast_summary(db, sku_id)
+    
+    from backend.app.services.event_service import EventService
+    from datetime import datetime
+    today = datetime.utcnow().date()
+    from backend.app.ml.decision_engine import DecisionEngine
+    upcoming_events = EventService.get_upcoming_events(db, product.category, today, lookahead_days=DecisionEngine.EVENT_LOOKAHEAD_DAYS)
+    
+    trace_events = []
+    for e in upcoming_events:
+        trace_events.append({
+            "event_name": e.event_name,
+            "start_date": e.start_date.strftime("%Y-%m-%d"),
+            "end_date": e.end_date.strftime("%Y-%m-%d"),
+            "multiplier": e.expected_demand_multiplier
+        })
+        
+    return {
+        "sku_id": sku_id,
+        "sku_name": product.sku_name,
+        "inputs": {
+            "current_stock": product.inventory.current_stock if product.inventory else 0,
+            "normal_forecast_30d": forecast_sums["30d"],
+            "event_adjusted_forecast_30d": forecast_sums["event_adjusted_30d"],
+            "health_status": health.status if health else "HEALTHY",
+            "inventory_ratio": health.inventory_ratio if health else 1.0,
+            "stockout_probability": risk.stockout_probability if risk else 0.0,
+            "stockout_risk_level": risk.risk_level if risk else "LOW",
+            "days_since_last_sale": dead.days_since_last_sale if dead else None,
+            "dead_stock_value": dead.inventory_value if dead else None,
+            "candidate_markdown_discount": markdown.recommended_discount if markdown else None,
+            "candidate_reorder_quantity": reorder.recommended_quantity if reorder else None,
+            "upcoming_events_in_window": trace_events
+        },
+        "decision": {
+            "overall_status": decision.overall_status,
+            "priority": decision.priority,
+            "recommended_action": decision.recommended_action,
+            "recommended_quantity": decision.recommended_quantity,
+            "recommended_discount": decision.recommended_discount,
+            "reasoning": decision.reasoning,
+            "confidence_score": decision.confidence_score,
+            "expected_inventory_after_action": decision.expected_inventory_after_action,
+            "requires_manager_review": decision.requires_manager_review
+        }
+    }

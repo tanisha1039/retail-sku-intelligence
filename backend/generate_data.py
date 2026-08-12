@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from backend.app.database.connection import engine, Base, SessionLocal
-from backend.app.models.models import Product, Inventory, Sale, Promotion, SKUHealth, KPIMetric
+from backend.app.models.models import Product, Inventory, Sale, Promotion, SKUHealth, KPIMetric, EventCalendar, SKUDecision
 
 # Categories and matching brands/names
 CATEGORIES = {
@@ -52,6 +52,7 @@ def generate_synthetic_data(num_skus=1000, history_days=730):
         existing_count = db.query(Product).count()
         if existing_count > 0:
             print(f"Database already seeded with {existing_count} products. Skipping generation.")
+            seed_events(db)
             return
 
         print(f"Generating {num_skus} products and their initial inventories...")
@@ -249,6 +250,7 @@ def generate_synthetic_data(num_skus=1000, history_days=730):
         db.bulk_save_objects(initial_kpis)
         db.commit()
 
+        seed_events(db)
         print("Database synthetic seeding completed successfully!")
         
     except Exception as e:
@@ -257,6 +259,109 @@ def generate_synthetic_data(num_skus=1000, history_days=730):
         raise e
     finally:
         db.close()
+
+def seed_events(db: Session):
+    print("Seeding event calendar...")
+    db.query(EventCalendar).delete()
+    
+    today = datetime.utcnow().date()
+    
+    # Define dynamic, relative events
+    events = [
+        EventCalendar(
+            event_name="Black Friday",
+            event_type="PROMOTION",
+            category="Electronics",
+            start_date=today + timedelta(days=5),
+            end_date=today + timedelta(days=8),
+            expected_demand_multiplier=2.5,
+            promotion_restriction=False,
+            priority=3
+        ),
+        EventCalendar(
+            event_name="Christmas Sale",
+            event_type="HOLIDAY",
+            category=None, # Global
+            start_date=today + timedelta(days=25),
+            end_date=today + timedelta(days=30),
+            expected_demand_multiplier=1.8,
+            promotion_restriction=False,
+            priority=2
+        ),
+        EventCalendar(
+            event_name="Diwali Festival",
+            event_type="HOLIDAY",
+            category="Home",
+            start_date=today + timedelta(days=15),
+            end_date=today + timedelta(days=20),
+            expected_demand_multiplier=2.0,
+            promotion_restriction=False,
+            priority=2
+        ),
+        EventCalendar(
+            event_name="New Year Sale",
+            event_type="HOLIDAY",
+            category=None,
+            start_date=today + timedelta(days=32),
+            end_date=today + timedelta(days=34),
+            expected_demand_multiplier=1.6,
+            promotion_restriction=False,
+            priority=1
+        ),
+        EventCalendar(
+            event_name="Back to School",
+            event_type="SEASONAL",
+            category="Fashion",
+            start_date=today + timedelta(days=45),
+            end_date=today + timedelta(days=55),
+            expected_demand_multiplier=1.5,
+            promotion_restriction=False,
+            priority=1
+        ),
+        EventCalendar(
+            event_name="Summer Sale",
+            event_type="SEASONAL",
+            category=None,
+            start_date=today - timedelta(days=30),
+            end_date=today - timedelta(days=20),
+            expected_demand_multiplier=1.4,
+            promotion_restriction=False,
+            priority=1
+        ),
+        EventCalendar(
+            event_name="Eid Al-Fitr",
+            event_type="HOLIDAY",
+            category="Beauty",
+            start_date=today + timedelta(days=60),
+            end_date=today + timedelta(days=63),
+            expected_demand_multiplier=1.7,
+            promotion_restriction=False,
+            priority=2
+        ),
+        EventCalendar(
+            event_name="Republic Day Special",
+            event_type="HOLIDAY",
+            category=None,
+            start_date=today + timedelta(days=75),
+            end_date=today + timedelta(days=76),
+            expected_demand_multiplier=1.3,
+            promotion_restriction=True,
+            priority=1
+        ),
+        EventCalendar(
+            event_name="Independence Day Clearance",
+            event_type="HOLIDAY",
+            category=None,
+            start_date=today - timedelta(days=10),
+            end_date=today - timedelta(days=9),
+            expected_demand_multiplier=1.4,
+            promotion_restriction=False,
+            priority=1
+        )
+    ]
+    db.bulk_save_objects(events)
+    db.commit()
+    print("Event calendar seeded successfully.")
 
 if __name__ == "__main__":
     # Can adjust number of SKUs and days of history for dev speed
